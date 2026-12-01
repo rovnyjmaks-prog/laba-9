@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Бронювання квитків{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 1rem; color: #222; }
+    nav a { margin-right: 1rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #ddd; padding: .5rem; text-align: left; }
+    .msg { padding: .5rem 1rem; margin: .5rem 0; background: #eef; border-radius: 4px; }
+    .errorlist { color: #b00; padding-left: 1rem; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'event_list' %}">Заходи</a>
+    <a href="{% url 'booking_list' %}">Мої бронювання</a>
+  </nav>
+  <hr>
+  {% for message in messages %}<div class="msg">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</body>
+</html>

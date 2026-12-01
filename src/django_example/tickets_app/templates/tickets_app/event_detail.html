@@ -1,0 +1,21 @@
+{% extends "tickets_app/base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<h1>{{ event.title }}</h1>
+<p>
+  {{ event.venue }}, {{ event.starts_at|date:"d.m.Y H:i" }}<br>
+  Ціна: {{ event.price }} грн. Вільних місць: {{ event.free_seats }} з {{ event.total_seats }}
+</p>
+
+{% if event.free_seats > 0 %}
+<h2>Бронювання</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Забронювати</button>
+</form>
+{% else %}
+<p><strong>Усі квитки розкуплені.</strong></p>
+{% endif %}
+<p><a href="{% url 'event_list' %}">← До списку заходів</a></p>
+{% endblock %}

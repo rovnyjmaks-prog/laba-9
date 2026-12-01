@@ -1,0 +1,21 @@
+{% extends "tickets_app/base.html" %}
+{% block content %}
+<h1>Доступні заходи</h1>
+{% if events %}
+<table>
+  <tr><th>Назва</th><th>Місце</th><th>Дата</th><th>Ціна</th><th>Вільно</th><th></th></tr>
+  {% for event in events %}
+  <tr>
+    <td>{{ event.title }}</td>
+    <td>{{ event.venue }}</td>
+    <td>{{ event.starts_at|date:"d.m.Y H:i" }}</td>
+    <td>{{ event.price }} грн</td>
+    <td>{{ event.free_seats }} / {{ event.total_seats }}</td>
+    <td><a href="{% url 'event_detail' event.id %}">Забронювати</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Заходів поки немає. Додайте їх в адмін-панелі (<code>/admin/</code>).</p>
+{% endif %}
+{% endblock %}
